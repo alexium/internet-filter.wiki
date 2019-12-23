@@ -1,10 +1,25 @@
+## Flask app
+
+```
+sudo pip3 install flask-sqlalchemy flask-login
+git clone https://github.com/alexium/internet-filter.git
+cd internet-filter
+export FLASK_APP=portal
+export FLASK_ENV=development
+flask init-db
+flask run --host=0.0.0.0
+```
+
 ## Gunicorn
 
-Install:
+Install and test:
 
-`sudo pip3 install gunicorn`
+```
+sudo pip3 install gunicorn
+gunicorn --bind 0.0.0.0:5000 'portal:create_app()'
+```
 
-Configure systemd:
+Configure systemd so that Gunicorn runs automatically:
 
 ```
 $ cat /etc/systemd/system/gunicorn.socket
@@ -40,14 +55,13 @@ PrivateTmp=true
 WantedBy=multi-user.target
 ```
 
-Start Gunicorn:
+Start, test and view logs:
 
-`systemctl enable --now gunicorn.socket`
+```
+systemctl enable --now gunicorn.socket
+sudo -u www-data curl --unix-socket /run/gunicorn.sock http
+tail /var/log/syslog
+```
 
-Test:
-
-`sudo -u www-data curl --unix-socket /run/gunicorn.sock http`
-
-Gunicorn logs to /var/log/syslog.
 
 
