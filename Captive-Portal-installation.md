@@ -15,6 +15,8 @@ flask run --host=0.0.0.0
 Install and test:
 
 ```
+sudo adduser --no-create-home --disabled-login --group gunicorn
+sudo adduser --no-create-home --disabled-login --ingroup gunicorn gunicorn
 sudo pip3 install gunicorn
 gunicorn --bind 0.0.0.0:5000 'portal:create_app()'
 ```
@@ -28,7 +30,7 @@ Description=gunicorn socket
 
 [Socket]
 ListenStream=/run/gunicorn.sock
-User=www-data
+User=gunicorn
 
 [Install]
 WantedBy=sockets.target
@@ -41,8 +43,8 @@ After=network.target
 
 [Service]
 Type=notify
-User=www-data
-Group=www-data
+User=gunicorn
+Group=gunicorn
 RuntimeDirectory=gunicorn
 WorkingDirectory=/home/pi/internet-filter
 ExecStart=/usr/local/bin/gunicorn 'portal:create_app()' 
@@ -59,7 +61,7 @@ Start, test and view logs:
 
 ```
 systemctl enable --now gunicorn.socket
-sudo -u www-data curl --unix-socket /run/gunicorn.sock http
+sudo -u gunicorn curl --unix-socket /run/gunicorn.sock http
 tail /var/log/syslog
 ```
 
