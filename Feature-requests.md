@@ -1,4 +1,4 @@
-Here is a list of features that would be needed to make this an enterprise-grade system.
+Here is a list of features that would make this more of an enterprise-grade system.
 
 ## Content and URL filtering
 
@@ -22,12 +22,9 @@ Allow an authenticated user to grant unfiltered internet access to an end user I
 
 ## Monitoring, logging, reporting
 
-Production quality monitoring, logging and reporting. Some simple ways to get started:
+Production quality monitoring, logging and reporting. 
 
-* Monitoring
-* Logging
-* Reporting using [GoAccess](https://goaccess.io/)
-* Alerting
+Free monitoring and alerting using [UptimeRobot heartbeat monitoring](https://uptimerobot.com/heartbeatMonitoring) which can be called via a health check script.
 
 ## User authentication
 
