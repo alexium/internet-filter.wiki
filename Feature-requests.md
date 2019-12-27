@@ -32,3 +32,11 @@ Production quality monitoring, logging and reporting. Some simple ways to get st
 ## User authentication
 
 Ability to plug in to existing authentication systems like Google Sign-In or OpenID Connect.
+
+## Safe search
+
+Configure to ensure safe search only. 
+
+## Security review
+
+Perform a security review and implement any recommendations for hardening.
