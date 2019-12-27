@@ -15,7 +15,7 @@ flask run --host=0.0.0.0
 Install and test:
 
 ```
-sudo adduser --no-create-home --disabled-login --group gunicorn
+sudo adduser --group gunicorn
 sudo adduser --no-create-home --disabled-login --ingroup gunicorn gunicorn
 sudo pip3 install gunicorn
 gunicorn --bind 0.0.0.0:5000 'portal:create_app()'
