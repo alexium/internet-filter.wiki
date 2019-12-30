@@ -45,3 +45,7 @@ Perform a security review and implement any recommendations for hardening.
 ## Session keepalive
 
 Provide a less obtrusive way to keepalive the user's session with the Captive Portal than having a tab open with a meta refresh. The [Chrome Keepalive extension](https://chrome.google.com/webstore/detail/staying-alive-for-google/lhobbakbeomfcgjallalccfhfcgleinm?hl=en-US) may offer some ideas.
+
+## User groups
+
+Allow user groups with different whitelists/blacklists.
