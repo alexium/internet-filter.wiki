@@ -1,3 +1,34 @@
+# Cabinet
+
+You need a locked cabinet to hold the routers in order to prevent anyone from connecting a cable directly to your ISP's router and getting unfiltered internet access. I used this [H Wilson metal utility cart](https://www.amazon.com/dp/B005IGYOBW/).
+
+# Router
+
+This installation was tested on an [Ubiquiti EdgeRouter ER-X](https://www.ui.com/edgemax/edgerouter-x/) running the following version:
+
+```
+$ show version
+Version:      v2.0.6
+$ uname -a
+Linux ubnt 4.14.54-UBNT #1 SMP Mon Jul 8 05:11:07 UTC 2019 mips GNU/Linux
+$ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 9 (stretch)"
+```
+
+## Upgrade firmware
+
+```
+add system image https://dl.ui.com/firmwares/edgemax/v2.0.x/ER-e50.v2.0.6.5208541.tar
+show system image 
+reboot
+add system boot-image
+reboot
+```
+
+## Backup
+
+You can backup the EdgeRouter configuration by downloading from the System page in the web interface, then save  to a storage service like Google Drive.
+
 # Captive Portal
 
 The Captive Portal and Squid installation instructions were tested on a Raspberry Pi running the following version:
@@ -107,4 +138,16 @@ sudo wget https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.c
 ```
 
 # Squid proxy
+
+# Clients
+
+You need to be able to lock down the network settings on all devices belonging to your children so that they can only connect to your network. Otherwise they could get unfiltered internet access by connecting to other networks from their devices.
+
+The only type of client with which I am familiar are Chromebooks.
+
+## Chromebooks
+
+You cannot disable wireless on a Chromebook unless you have a Chrome Enterprise plan. If there are any open wireless networks around your home then your children can get unfiltered network access. If your child takes their Chromebook to a public space with open wifi then they can get unfiltered internet access.
+
+Your children's Chromebooks may be managed by their school using a Chrome Enterprise plan. In this case, their school may have some options to prevent unfiltered internet access when off campus. You can talk to your school's network administrator to figure out options. They may be able to lock down network settings or configure their web filter when the student is off campus.
 
