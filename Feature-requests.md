@@ -20,9 +20,9 @@ Enable the local administrator to set up an SSH tunnel from the Captive Portal s
 
 Allow use of blacklists to filter by host name. Frank Denis' blog post on [using machine learning to build DNS blacklists](https://00f.net/2018/04/05/building-a-parental-control-system/) is an excellent resource.
 
-## Granting unfiltered internet access to an IP address
+## Unfiltered internet access
 
-Allow an authenticated user to grant unfiltered internet access to an end user IP address for a specified period of time. 
+Allow an administrator to grant unfiltered internet access to an end user IP address for a specified period of time with a dummy session in the Captive Portal.
 
 ## Monitoring, logging, reporting
 
@@ -42,10 +42,14 @@ Configure to ensure safe search only.
 
 Perform a security review and implement any recommendations for hardening.
 
-## Session keepalive
+## Session keep-alive
 
-Provide a less obtrusive way to keepalive the user's session with the Captive Portal than having a tab open with a meta refresh. The [Chrome Keepalive extension](https://chrome.google.com/webstore/detail/staying-alive-for-google/lhobbakbeomfcgjallalccfhfcgleinm?hl=en-US) may offer some ideas.
+Provide a less obtrusive way to keep-alive the user's session with the Captive Portal than having a tab open with a meta refresh. The [Chrome Keep-alive extension](https://chrome.google.com/webstore/detail/staying-alive-for-google/lhobbakbeomfcgjallalccfhfcgleinm) may offer some ideas.
 
 ## User groups
 
-Allow user groups with different whitelists/blacklists.
+Allow user groups that can access different whitelists/blacklists.
+
+## Appliance
+
+Package up the system onto a simple appliance that could be installed by non-tech-savvy parents on a home network. You could also configure a virtual appliance to run in the cloud.
