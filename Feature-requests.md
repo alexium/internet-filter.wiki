@@ -4,6 +4,10 @@ Here is a list of features that would make this more of an enterprise-grade syst
 
 Configure the Squid Proxy to bump connections by mimicking the destination server certificate. This requires that clients trust the Certificate Authority used by the Squid Proxy. Requests to hosts that are not in the whitelist can be filtered based on the URL and content. Performance testing would need to be done.
 
+## DNS filtering
+
+DNS filtering would provide defense in depth. A great solution would be [dnscrypt-proxy](https://github.com/DNSCrypt/dnscrypt-proxy/). 
+
 ## High availability
 
 Provide a high availability configuration for the Squid Proxy and Captive Portal service. High Availability for the router is not within scope, given that this will depend on the design of the local network.
@@ -14,7 +18,7 @@ Enable the local administrator to set up an SSH tunnel from the Captive Portal s
 
 ## Blacklists
 
-Allow use of blacklists to filter by host name.
+Allow use of blacklists to filter by host name. Frank Denis' blog post on [using machine learning to build DNS blacklists](https://00f.net/2018/04/05/building-a-parental-control-system/) is an excellent resource.
 
 ## Granting unfiltered internet access to an IP address
 
