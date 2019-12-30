@@ -11,11 +11,20 @@ sudo apt-get update
 sudo apt-get install tcpdump
 ```
 
-## EdgeRouter
+## Router
 
 The EdgeRouter is a Debian Linux device running a fork of the Vyatta software-based routing system. 
 
-While you are debugging the system, it makes sense to create a rule that prevents you from locking yourself out.
+```
+$ show version
+Version:      v2.0.6
+$ uname -a
+Linux ubnt 4.14.54-UBNT #1 SMP Mon Jul 8 05:11:07 UTC 2019 mips GNU/Linux
+$ cat /etc/os-release
+PRETTY_NAME="Debian GNU/Linux 9 (stretch)"
+```
+
+While you are debugging the system, it makes sense to create a rule that prevents you from blocking all internet access.
 
 ```
 set firewall modify SQUID rule 10 action accept
@@ -27,7 +36,7 @@ If the router becomes unreachable, you can [reset to factory defaults](https://h
 
 ### Configuration
 
-The /config/config.boot is the saved configuration. The `show configuration` command displays the active configuration, which has been committed, but not necessarily saved. 
+The `/config/config.boot` file is the saved configuration. The `show configuration` command displays the active configuration, which has been committed, but not necessarily saved. 
 
 ### Scripting
 
@@ -47,8 +56,7 @@ Firewall config error: Cannot delete rule set "SQUID" (still in use)
 Commit failed
 ```
 
-I also was not able to use a firewall description with spaces, even when
-quoted.
+I also was not able to use a firewall description with spaces, even when quoted.
 
 ## Cron
 
@@ -70,7 +78,7 @@ But it seems that Vyatta cron does not permit redirecting output. So the shell s
 
 ### Python
 
-The EdgeRouter runs an earlier version of Python:
+The EdgeRouter runs an old version of Python:
 
 ```
 $ python -V      
@@ -117,7 +125,7 @@ $ /sbin/iptables -t mangle -D SQUID 1
 
 ### Documentation
 
-* [EdgeOS formal documentation](https://dl.ubnt.com/guides/edgemax/EdgeOS_UG.pdf) only exists for the web UI, not for the command line interface
+* [EdgeOS documentation](https://dl.ubnt.com/guides/edgemax/EdgeOS_UG.pdf) only covers the web UI, not the command line interface
 * A user wrote this [helpful documentation on setting up the EdgeRouter](https://www.grc.com/sn/files/ubiquiti_home_network.pdf)
 * VyOS is a fork of Vyatta with [excellent documentation of the CLI](https://vyos.readthedocs.io/)
 * Linux documentation is useful for understanding what is going on under-the hood:
