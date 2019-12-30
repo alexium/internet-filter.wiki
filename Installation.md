@@ -1,5 +1,14 @@
 # Captive Portal
 
+The Captive Portal and Squid installation instructions were tested on a Raspberry Pi running the following version:
+
+```
+$ uname -a
+Linux raspberrypi 4.19.75-v7l+ #1270 SMP Tue Sep 24 18:51:41 BST 2019 armv7l GNU/Linux
+```
+
+You can [enable SSH](https://www.raspberrypi.org/documentation/remote-access/ssh/) on the Pi.
+
 ## Flask app
 
 ```
@@ -96,3 +105,6 @@ sudo mkdir css
 cd css
 sudo wget https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css
 ```
+
+# Squid proxy
+
