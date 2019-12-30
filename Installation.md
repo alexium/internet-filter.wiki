@@ -16,16 +16,7 @@ You need a locked cabinet to hold the routers in order to prevent anyone from co
 
 # Router
 
-This installation was tested on an [Ubiquiti EdgeRouter ER-X](https://www.ui.com/edgemax/edgerouter-x/) running the following version:
-
-```
-$ show version
-Version:      v2.0.6
-$ uname -a
-Linux ubnt 4.14.54-UBNT #1 SMP Mon Jul 8 05:11:07 UTC 2019 mips GNU/Linux
-$ cat /etc/os-release
-PRETTY_NAME="Debian GNU/Linux 9 (stretch)"
-```
+This installation was tested on an [Ubiquiti EdgeRouter ER-X](https://www.ui.com/edgemax/edgerouter-x/) running EdgeOS v2.0.6.
 
 ## Firmware
 
@@ -45,14 +36,16 @@ You can backup the EdgeRouter configuration by downloading from the System page 
 
 # Portal
 
-The Captive Portal and Squid installation instructions were tested on a Raspberry Pi running the following version:
+The Captive Portal installation was tested on a Raspberry Pi running the following version of Raspbian:
 
 ```
+$ cat /etc/os-release
+
 $ uname -a
-Linux raspberrypi 4.19.75-v7l+ #1270 SMP Tue Sep 24 18:51:41 BST 2019 armv7l GNU/Linux
+Linux raspberrypi 4.19.75-v7l+ ...
 ```
 
-You can [enable SSH](https://www.raspberrypi.org/documentation/remote-access/ssh/) on the Pi.
+[Enable SSH](https://www.raspberrypi.org/documentation/remote-access/ssh/) on the Pi.
 
 ## Flask
 
@@ -153,17 +146,26 @@ sudo wget https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.c
 
 # Squid
 
+The Squid installation was tested on a Raspberry Pi running the following version of Raspbian:
+
+```
+$ cat /etc/os-release
+
+$ uname -a
+Linux raspberrypi 4.19.75-v7l+ ...
+```
+
 # Clients
 
-You do not need to do any client configuration if you are filtering at the DNS or network layer, and if you use a transparent proxy.
+You do not need to do any client configuration if you are filtering at the DNS layer or if you are filtering at the network layer using a transparent proxy.
 
-However, you need to close some security loopholes on certain clients to ensure that they can only connect to your network. Otherwise they could get unfiltered internet access by connecting to other networks from their devices.
+However, you may need to close some security loopholes on clients to ensure that they can only connect to your network. Otherwise they could get unfiltered internet access by connecting to other networks from their devices.
 
 The only type of client with which I am familiar are Chromebooks.
 
 ## Chromebooks
 
-You cannot disable wireless on a Chromebook unless you have a Chrome Enterprise plan. If there are any open wireless networks around your home then your children can get unfiltered network access. If your child takes their Chromebook to a public space with open wifi then they can get unfiltered internet access.
+You cannot disable wireless on a Chromebook unless you have a Chrome Enterprise plan. If there are any open wireless networks around your home then your children can get unfiltered network access. If your child takes their Chromebook to a public space with an open wifi network then they can get unfiltered internet access.
 
 Your children's Chromebooks may be managed by their school using a Chrome Enterprise plan. In this case, their school may have some options to prevent unfiltered internet access when off campus. You can talk to your school's network administrator to figure out options. They may be able to lock down network settings or configure their web filter when the student is off campus.
 
