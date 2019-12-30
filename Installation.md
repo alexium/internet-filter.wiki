@@ -1,3 +1,5 @@
+# Captive Portal
+
 ## Flask app
 
 ```
@@ -32,8 +34,9 @@ from werkzeug.security import generate_password_hash
 app=create_app()
 app.app_context().push()
 DB.create_all(app=app)
-new_user1 = User(username='john', password=generate_password_hash('xxxx', method='sha256'))
-DB.session.add(new_user1)
+password=generate_password_hash('xxxx', method='sha256')
+new_user = User(username='john', password=password)
+DB.session.add(new_user)
 DB.session.commit()
 ^D
 sudo chown gunicorn instance/prod.db
