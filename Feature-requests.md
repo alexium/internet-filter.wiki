@@ -52,4 +52,4 @@ Allow user groups that can access different whitelists/blacklists.
 
 ## Appliance
 
-Package up the system onto a simple appliance that could be installed by non-tech-savvy parents on a home network. You could also configure a virtual appliance to run in the cloud.
+Easy installation with something like `apt-get install`. Package up the system onto a simple appliance that could be installed by non-tech-savvy parents on a home network. You could also configure a virtual appliance to run in the cloud.
