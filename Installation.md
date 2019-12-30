@@ -155,7 +155,9 @@ sudo wget https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.c
 
 # Clients
 
-You need to be able to lock down the network settings on all devices belonging to your children so that they can only connect to your network. Otherwise they could get unfiltered internet access by connecting to other networks from their devices.
+You do not need to do any client configuration if you are filtering at the DNS or network layer, and if you use a transparent proxy.
+
+However, you need to close some security loopholes on certain clients to ensure that they can only connect to your network. Otherwise they could get unfiltered internet access by connecting to other networks from their devices.
 
 The only type of client with which I am familiar are Chromebooks.
 
