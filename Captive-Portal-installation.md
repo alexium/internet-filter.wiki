@@ -18,7 +18,25 @@ Install and test:
 sudo adduser --group gunicorn
 sudo adduser --no-create-home --disabled-login --ingroup gunicorn gunicorn
 sudo pip3 install gunicorn
-gunicorn --bind 0.0.0.0:5000 'portal:create_app()'
+sudo chown -R gunicorn instance
+sudo su gunicorn -c "gunicorn --bind 0.0.0.0:5000 'portal:create_app()'"
+```
+
+Set up the production database:
+
+```
+python3
+from portal import create_app
+from portal.database import DB, User
+from werkzeug.security import generate_password_hash
+app=create_app()
+app.app_context().push()
+DB.create_all(app=app)
+new_user1 = User(username='john', password=generate_password_hash('xxxx', method='sha256'))
+DB.session.add(new_user1)
+DB.session.commit()
+^D
+sudo chown gunicorn instance/prod.db
 ```
 
 Configure systemd so that Gunicorn runs automatically:
@@ -63,7 +81,15 @@ Start, test and view logs:
 systemctl enable --now gunicorn.socket
 sudo -u gunicorn curl --unix-socket /run/gunicorn.sock http
 tail /var/log/syslog
+journalctl -u gunicorn.socket
 ```
 
+## Nginx
 
-
+```
+sudo apt-get install nginx
+cd /var/www
+sudo mkdir css
+cd css
+sudo wget https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css
+```
