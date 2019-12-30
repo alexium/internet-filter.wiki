@@ -1,3 +1,15 @@
+* [Cabinet](#cabinet)
+* [Router](#router)
+  * [Firmware](#firmware)
+  * [Backup](#backup)
+* [Portal](#portal)
+  * [Flask](#flask)
+  * [Gunicorn](#gunicorn)
+  * [Nginx](#nginx)
+* [Squid](#squid)
+* [Clients](#clients)
+  * [Chromebooks](#chromebooks)
+
 # Cabinet
 
 You need a locked cabinet to hold the routers in order to prevent anyone from connecting a cable directly to your ISP's router and getting unfiltered internet access. I used this [H Wilson metal utility cart](https://www.amazon.com/dp/B005IGYOBW/).
@@ -15,7 +27,9 @@ $ cat /etc/os-release
 PRETTY_NAME="Debian GNU/Linux 9 (stretch)"
 ```
 
-## Upgrade firmware
+## Firmware
+
+Upgrade firmware:
 
 ```
 add system image https://dl.ui.com/firmwares/edgemax/v2.0.x/ER-e50.v2.0.6.5208541.tar
@@ -29,7 +43,7 @@ reboot
 
 You can backup the EdgeRouter configuration by downloading from the System page in the web interface, then save  to a storage service like Google Drive.
 
-# Captive Portal
+# Portal
 
 The Captive Portal and Squid installation instructions were tested on a Raspberry Pi running the following version:
 
@@ -40,7 +54,7 @@ Linux raspberrypi 4.19.75-v7l+ #1270 SMP Tue Sep 24 18:51:41 BST 2019 armv7l GNU
 
 You can [enable SSH](https://www.raspberrypi.org/documentation/remote-access/ssh/) on the Pi.
 
-## Flask app
+## Flask
 
 ```
 sudo pip3 install flask-sqlalchemy flask-login
@@ -137,7 +151,7 @@ cd css
 sudo wget https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css
 ```
 
-# Squid proxy
+# Squid
 
 # Clients
 
