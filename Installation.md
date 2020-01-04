@@ -66,6 +66,9 @@ $ cat instance/prod.cfg
 SECRET_KEY = b'xxxxxx'
 SQLALCHEMY_DATABASE_URI='sqlite:////home/pi/internet-filter/instance/prod.db'
 SERVER_NAME='192.168.3.10'
+ROUTER_USER='ubnt',
+ROUTER_IP='192.168.3.1'
+ROUTER_CMD='/config/scripts/edgerouter.sh'
 ```
 
 ## Gunicorn
