@@ -59,6 +59,15 @@ flask init-db
 flask run --host=0.0.0.0
 ```
 
+Set up the production environment:
+
+```
+$ cat instance/prod.cfg
+SECRET_KEY = b'xxxxxx'
+SQLALCHEMY_DATABASE_URI='sqlite:////home/pi/internet-filter/instance/prod.db'
+SERVER_NAME='192.168.3.10'
+```
+
 ## Gunicorn
 
 Install and test:
