@@ -11,6 +11,7 @@ pylint3 --indent-string='  ' --indent-after-paren=2  --load-plugins pylint_flask
 Run unit tests:
 
 ```
+pip3 install mock
 export PYTHONPATH=/home/$USER/internet-filter
 ./portal/tests/portal_test.py
 ```
