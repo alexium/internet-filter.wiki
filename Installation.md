@@ -53,10 +53,9 @@ Linux raspberrypi 4.19.75-v7l+ ...
 sudo pip3 install flask-sqlalchemy flask-login
 git clone https://github.com/alexium/internet-filter.git
 cd internet-filter
-export FLASK_APP=portal
-export FLASK_ENV=development
+FLASK_APP=portal
+FLASK_ENV=development
 flask init-db
-flask run --host=0.0.0.0
 ```
 
 Set up the production environment, to override Flask environment variables in `portal/__init__.py`:
@@ -77,7 +76,6 @@ sudo adduser --group gunicorn
 sudo adduser --no-create-home --disabled-login --ingroup gunicorn gunicorn
 sudo pip3 install gunicorn
 sudo chown -R gunicorn instance
-sudo su gunicorn -c "gunicorn --bind 0.0.0.0:5000 'portal:create_app()'"
 ```
 
 Set up the production database:
@@ -124,7 +122,7 @@ User=gunicorn
 Group=gunicorn
 RuntimeDirectory=gunicorn
 WorkingDirectory=/home/pi/internet-filter
-ExecStart=/usr/local/bin/gunicorn 'portal:create_app()' 
+ExecStart=/usr/local/bin/gunicorn --workers=3 'portal:create_app()' 
 ExecReload=/bin/kill -s HUP $MAINPID
 KillMode=mixed
 TimeoutStopSec=5
@@ -134,13 +132,10 @@ PrivateTmp=true
 WantedBy=multi-user.target
 ```
 
-Start, test and view logs:
+Start:
 
 ```
 systemctl enable --now gunicorn.socket
-sudo -u gunicorn curl --unix-socket /run/gunicorn.sock http
-tail /var/log/syslog
-journalctl -u gunicorn.socket
 ```
 
 ## Nginx
