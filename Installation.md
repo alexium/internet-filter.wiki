@@ -40,7 +40,7 @@ The Captive Portal installation was tested on a Raspberry Pi running the followi
 
 ```
 $ cat /etc/os-release
-
+PRETTY_NAME="Raspbian GNU/Linux 10 (buster)"
 $ uname -a
 Linux raspberrypi 4.19.75-v7l+ ...
 ```
