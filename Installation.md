@@ -99,37 +99,8 @@ sudo chown gunicorn instance/prod.db
 Configure systemd so that Gunicorn runs automatically:
 
 ```
-$ cat /etc/systemd/system/gunicorn.socket
-[Unit]
-Description=gunicorn socket
-
-[Socket]
-ListenStream=/run/gunicorn.sock
-User=gunicorn
-
-[Install]
-WantedBy=sockets.target
-
-$ cat /etc/systemd/system/gunicorn.service
-[Unit]
-Description=gunicorn daemon
-Requires=gunicorn.socket
-After=network.target
-
-[Service]
-Type=notify
-User=gunicorn
-Group=gunicorn
-RuntimeDirectory=gunicorn
-WorkingDirectory=/home/pi/internet-filter
-ExecStart=/usr/local/bin/gunicorn --workers=3 'portal:create_app()' 
-ExecReload=/bin/kill -s HUP $MAINPID
-KillMode=mixed
-TimeoutStopSec=5
-PrivateTmp=true
-
-[Install]
-WantedBy=multi-user.target
+$ sudo cp conf/gunicorn.socket /etc/systemd/system/gunicorn.socket
+$ sudo cp conf/gunicorn.service /etc/systemd/system/gunicorn.servic
 ```
 
 Start:
@@ -142,6 +113,8 @@ systemctl enable --now gunicorn.socket
 
 ```
 sudo apt-get install nginx
+sudo cp conf/nginx.conf /etc/nginx/
+sudo systemctl restart nginx
 cd /var/www
 sudo mkdir css
 cd css
@@ -154,7 +127,7 @@ The Squid installation was tested on a Raspberry Pi running the following versio
 
 ```
 $ cat /etc/os-release
-
+PRETTY_NAME="Raspbian GNU/Linux 10 (buster)"
 $ uname -a
 Linux raspberrypi 4.19.75-v7l+ ...
 ```
