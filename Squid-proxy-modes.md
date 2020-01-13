@@ -1,3 +1,14 @@
+[Squid](https://wiki.squid-cache.org/) is a popular, free web proxy. You can configure a web proxy in one of two modes:
+
+1. Explicit
+2. Intercept
+
+I wrote my own document to summarize Squid's different proxy modes because I found that the Squid documentation was tricky to follow.
+
+# Explicit
+
+In explicit mode, clients must be configured to connect to the proxy using HTTP Connect. Squid can be configured using [these instructions for the Raspberry Pi](https://danscourses.com/turn-a-raspberry-pi-into-a-web-filter-proxy-with-squidguard/). Explicit mode allows you to set up proxy authentication, [which cannot be used in intercept mode](https://wiki.squid-cache.org/SquidFaq/InterceptionProxy#Why_can.27t_I_use_authentication_together_with_interception_proxying.3F). Explicit mode can be tested easily, for example using `curl -x localhost:3128 <url>`.
+
 # Intercept
 
 Intercept mode means that clients do not have to be configured to connect to the proxy. Instead, web requests are transparently routed through the proxy by a network device. Squid has three modes of intercept proxying:
