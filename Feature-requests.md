@@ -53,3 +53,7 @@ Allow user groups that can access different whitelists/blacklists.
 ## Appliance
 
 Easy installation with something like `apt-get install`. Package up the system onto a simple appliance that could be installed by non-tech-savvy parents on a home network. You could also configure a virtual appliance to run in the cloud.
+
+## Docker
+
+Installing Squid in a Docker container would make it easier to test when using intercept mode. Diladele provided a [sample Dockerfile](https://github.com/diladele/squid-docker/blob/master/src/Dockerfile).
