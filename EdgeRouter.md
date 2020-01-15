@@ -1,24 +1,4 @@
-# EdgeRouter
-
-Some notes on the Ubiquiti EdgeRouter ER-X used in the reference installation.  
-
-## Firmware
-
-Steps to upgrade the firmware:
-
-```
-add system image https://dl.ui.com/firmwares/edgemax/v2.0.x/ER-e50.v2.0.6.5208541.tar
-show system image 
-reboot
-add system boot-image
-reboot
-```
-
-## Backup
-
-You can backup the EdgeRouter configuration by downloading from the System page in the web interface, then save  to a storage service like Google Drive.
-
-## Router
+Some notes on the [Ubiquiti EdgeRouter ER-X](https://www.ui.com/edgemax/edgerouter-x/) used in the reference installation.  
 
 The EdgeRouter is a Debian Linux device running a fork of the Vyatta software-based routing system. 
 
@@ -31,6 +11,24 @@ $ cat /etc/os-release
 PRETTY_NAME="Debian GNU/Linux 9 (stretch)"
 ```
 
+# Firmware
+
+Steps to upgrade the firmware:
+
+```
+add system image https://dl.ui.com/firmwares/edgemax/v2.0.x/ER-e50.v2.0.6.5208541.tar
+show system image 
+reboot
+add system boot-image
+reboot
+```
+
+# Backup
+
+You can backup the EdgeRouter configuration by downloading from the System page in the web interface, then save  to a storage service like Google Drive.
+
+# Recovery
+
 While you are debugging the system, it makes sense to create a rule that prevents you from blocking all internet access.
 
 ```
@@ -41,11 +39,11 @@ set firewall modify SQUID rule 10 source mac-address 00:E0:4C:68:01:33
 
 If the router becomes unreachable, you can [reset to factory defaults](https://help.ubnt.com/hc/en-us/articles/205202620-EdgeRouter-Reset-to-Factory-Defaults).
 
-## Configuration
+# Configuration
 
 The `/config/config.boot` file is the saved configuration. The `show configuration` command displays the active configuration, which has been committed, but not necessarily saved. 
 
-## Scripting
+# Scripting
 
 Logs for the shell script: `/var/log/vyatta/cfg-stdout.log`
 
@@ -65,7 +63,7 @@ Commit failed
 
 I also was not able to use a firewall description with spaces, even when quoted.
 
-## Cron
+# Cron
 
 To log when the cron jobs are executed in `/var/log/messages`, change log level from notice to info:
 
@@ -83,7 +81,7 @@ command 2>&1 | /usr/bin/logger -t <name>
 
 But it seems that Vyatta cron does not permit redirecting output. So the shell script calls `logger` when started in non-interactive mode.
 
-## Python
+# Python
 
 The EdgeRouter runs an old version of Python:
 
@@ -94,7 +92,7 @@ Python 2.7.3
 
 I could not [install pip](https://pip.pypa.io/en/stable/installing/). The `get-pip.py` script hung. 
 
-## Routing
+# Routing
 
 Some of the Linux commands that I found helpful for debugging follow.
 
@@ -130,7 +128,7 @@ To turn off logging:
 $ /sbin/iptables -t mangle -D SQUID 1
 ```
 
-## Documentation
+# Documentation
 
 * [EdgeOS documentation](https://dl.ubnt.com/guides/edgemax/EdgeOS_UG.pdf) only covers the web UI, not the command line interface
 * A user wrote this [helpful documentation on setting up the EdgeRouter](https://www.grc.com/sn/files/ubiquiti_home_network.pdf)
