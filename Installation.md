@@ -1,22 +1,10 @@
-* [Cabinet](#cabinet)
-* [Router](#router)
-  * [Firmware](#firmware)
-  * [Backup](#backup)
-* [Portal](#portal)
-  * [Flask](#flask)
-  * [Gunicorn](#gunicorn)
-  * [Nginx](#nginx)
-* [Squid](#squid)
-* [Clients](#clients)
-  * [Chromebooks](#chromebooks)
-
 # Cabinet
 
 You need a [locked cabinet](https://www.amazon.com/dp/B005IGYOBW/) to hold the routers in order to prevent anyone from connecting a cable directly to your ISP's router and getting unfiltered internet access.
 
 # Router
 
-This installation was tested on an [Ubiquiti EdgeRouter ER-X](https://www.ui.com/edgemax/edgerouter-x/) running EdgeOS v2.0.6.
+This installation was tested on an [Ubiquiti EdgeRouter ER-X](https://github.com/alexium/internet-filter/wiki/EdgeRouter) running EdgeOS v2.0.6.
 
 # Portal
 
