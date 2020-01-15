@@ -11,6 +11,23 @@ $ cat /etc/os-release
 PRETTY_NAME="Debian GNU/Linux 9 (stretch)"
 ```
 
+# Testing
+
+In my home network, I do not have a test router system. The router cron job is normally configured to use production and will thus remove sessions set up using the captive portal in development mode. You can disable the cron job temporarily.
+
+Run pylint on the router control scripts:
+
+```
+pylint --indent-string='  ' --indent-after-paren=2 router/*.py
+```
+
+Run unit tests:
+
+```
+export PYTHONPATH=/home/$USER/internet-filter
+./router/tests/edgerouter_test.py
+```
+
 # Firmware
 
 Steps to upgrade the firmware:
