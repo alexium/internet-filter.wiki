@@ -12,40 +12,15 @@
 
 # Cabinet
 
-You need a locked cabinet to hold the routers in order to prevent anyone from connecting a cable directly to your ISP's router and getting unfiltered internet access. I used this [H Wilson metal utility cart](https://www.amazon.com/dp/B005IGYOBW/).
+You need a [locked cabinet](https://www.amazon.com/dp/B005IGYOBW/) to hold the routers in order to prevent anyone from connecting a cable directly to your ISP's router and getting unfiltered internet access.
 
 # Router
 
 This installation was tested on an [Ubiquiti EdgeRouter ER-X](https://www.ui.com/edgemax/edgerouter-x/) running EdgeOS v2.0.6.
 
-## Firmware
-
-Upgrade firmware:
-
-```
-add system image https://dl.ui.com/firmwares/edgemax/v2.0.x/ER-e50.v2.0.6.5208541.tar
-show system image 
-reboot
-add system boot-image
-reboot
-```
-
-## Backup
-
-You can backup the EdgeRouter configuration by downloading from the System page in the web interface, then save  to a storage service like Google Drive.
-
 # Portal
 
-The Captive Portal installation was tested on a Raspberry Pi running the following version of Raspbian:
-
-```
-$ cat /etc/os-release
-PRETTY_NAME="Raspbian GNU/Linux 10 (buster)"
-$ uname -a
-Linux raspberrypi 4.19.75-v7l+ ...
-```
-
-[Enable SSH](https://www.raspberrypi.org/documentation/remote-access/ssh/) on the Pi.
+The Captive Portal installation was tested on a Raspberry Pi running Raspbian GNU/Linux 10 (buster).
 
 ## Flask
 
@@ -123,14 +98,7 @@ sudo wget https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.c
 
 # Squid
 
-The Squid installation was tested on a Raspberry Pi running the following version of Raspbian:
-
-```
-$ cat /etc/os-release
-PRETTY_NAME="Raspbian GNU/Linux 10 (buster)"
-$ uname -a
-Linux raspberrypi 4.19.75-v7l+ ...
-```
+The Squid installation was tested on a Raspberry Pi running Raspbian GNU/Linux 10 (buster).
 
 # Clients
 
