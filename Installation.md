@@ -88,6 +88,66 @@ sudo wget https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.c
 
 The Squid installation was tested on a Raspberry Pi running Raspbian GNU/Linux 10 (buster).
 
+## Compiling
+
+The default version of Squid on Raspbian supports default intercept mode but does not support bump or splice. I initially got the following error:
+
+`FATAL: Bungled /etc/squid/squid.conf line 1929: https_port 3129 ssl-bump` 
+
+For bump or splice intercept mode, you need to compile Squid with the following options:
+
+```
+--enable-ssl \
+--enable-ssl-crtd \
+--with-openssl
+```
+
+You can run squid -v to determine whether your Squid was compiled with those options.
+
+The [normal Squid compile instructions](https://wiki.squid-cache.org/SquidFaq/CompilingSquid) did not work on a Raspberry Pi. Diladele provides [instructions for compiling on the Raspberry Pi](https://docs.diladele.com/administrator_guide_7_0/install/rpi/squid.html). I had to make some small modifications to get these instructions to work.
+
+First, I had to install version 4.9-1. I could no longer find version 4.6 in the Debian repository. I could not get version 4.8 to compile on ARM. I think that this is expected per https://packages.debian.org/search?keywords=squid.
+
+The architecture that I am running is *armhf*. I got the following error when trying to compile 4.9:
+
+`gpg: dpkg-sign.lPLeFf2v/squid_4.9-1_armhf.buildinfo: clear-sign failed: No secret key`
+
+I applied the fix in [here](https://serverfault.com/questions/191785/how-can-i-properly-sign-a-package-i-modified-and-recompiled) and ran the following compile command:
+
+`dpkg-buildpackage -rfakeroot -b -uc -us`
+
+I removed the existing squid installation:
+
+`sudo apt-get remove squid`
+
+Then I installed following [Diladele's installation instructions](https://docs.diladele.com/administrator_guide_7_0/install/rpi/install.html). 
+
+Install the `squid.conf` file:
+
+`sudo cp conf/squid.conf /etc/squid/squid.conf`
+
+The `/etc/init.d/squid script` that starts squid after a system reboot was in place, likely from the original install of squid using apt-get.
+
+`sudo /etc/init.d/squid start`
+
+## Packet forwarding
+
+Set up iptables on the Squid host to forward HTTP and HTTPS packets to Squid:
+
+```
+sudo /sbin/iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j DNAT --to 192.168.3.11:3128 ! -d portal.ubnt.local
+sudo /sbin/iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 80 -j REDIRECT --to-port 3128 ! -d portal.ubnt.local
+sudo /sbin/iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 443 -j DNAT --to 192.168.3.11:3129 ! -d portal.ubnt.local
+sudo /sbin/iptables -t nat -A PREROUTING -i eth0 -p tcp --dport 443 -j REDIRECT --to-port 3129 ! -d portal.ubnt.local
+```
+
+Ensure that iptables settings survive a reboot:
+
+```
+$ sudo apt-get install iptables-persistent
+$ sudo iptables-save > /etc/iptables/rules.v4
+```
+
 # Clients
 
 You do not need to do any client configuration if you are filtering at the DNS layer or if you are filtering at the network layer using a transparent proxy.
