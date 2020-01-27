@@ -6,6 +6,30 @@ You need a [locked cabinet](https://www.amazon.com/dp/B005IGYOBW/) to hold the r
 
 This installation was tested on an [Ubiquiti EdgeRouter ER-X](https://github.com/alexium/internet-filter/wiki/EdgeRouter) running EdgeOS v2.0.6.
 
+## Policy Based Routing
+
+Configure [Policy Based Routing](https://help.ubnt.com/hc/en-us/articles/204952274-EdgeRouter-Policy-Based-Routing) to route traffic to the [Squid intercept proxy](https://community.ui.com/questions/USG-Redirecting-traffic-to-transparent-squid/c249617c-2fb1-4cbd-a2ad-cdfa9a1efbe5):
+
+```
+configure
+set protocols static table 90 route 0.0.0.0/0 next-hop 192.168.1.254
+set protocols static table 100 route 0.0.0.0/0 next-hop 192.168.3.11
+set firewall modify SQUID rule 90 action modify
+set firewall modify SQUID rule 90 description 'Redirect HTTP to squid'
+set firewall modify SQUID rule 90 destination port 80
+set firewall modify SQUID rule 90 modify table 100
+set firewall modify SQUID rule 90 protocol tcp
+set firewall modify SQUID rule 90 source address 192.168.2.1/24
+set firewall modify SQUID rule 91 action modify
+set firewall modify SQUID rule 91 description 'Redirect HTTPS to squid'
+set firewall modify SQUID rule 91 destination port 443
+set firewall modify SQUID rule 91 modify table 100
+set firewall modify SQUID rule 91 protocol tcp
+set firewall modify SQUID rule 91 source address 192.168.2.1/24
+set interfaces switch switch0 firewall in modify SQUID
+commit; save; exit
+```
+
 # Portal
 
 The Captive Portal installation was tested on a Raspberry Pi running Raspbian GNU/Linux 10 (buster).
