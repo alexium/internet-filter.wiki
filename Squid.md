@@ -33,6 +33,8 @@ In "bump" mode, the proxy terminates the client request and creates a new HTTP(S
 
 In splice mode, the packets from the client are forwarded to the server without decrypting. This is the only intercept mode that does not trigger security warnings for HTTPS traffic.
 
+The client normally sends the server hostname in clear text in the SSL handshake as part of SNI. You can configure Squid to "peek" at the server hostname, without decrypting the traffic. This will not generate any browser errors.
+
 ## Debugging
 
 Install tcpdump:
