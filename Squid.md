@@ -68,7 +68,7 @@ I encountered various problems with proxy auth and ended up not using it:
 
 1. Performance: Authenticated users have to go through the proxy, even though their traffic is not filtered. There may be performance impact.
 
-2. Chrome OS support: Chrome OS does not list proxy auth as a fully supported feature. Operating system services such as system updates, time and date settings may not work. My experience was that problems were very difficult to debug. I encountered [this issue](https://superuser.com/questions/448184/google-chrome-proxy-authentication-dialogue-timeout). I could not get one of our Chromebooks to display an authentication dialog when using the proxy. Another Chromebook worked with proxy auth when a user was logged in with a Gmail account but not with a G Suite account.
+2. Chrome OS support: Chrome OS does not list proxy auth as a fully supported feature. Operating system services such as system updates, time and date settings may not work. My experience was that problems were very difficult to debug. The proxy auth [dialog box disappeared for me](https://superuser.com/questions/448184/google-chrome-proxy-authentication-dialogue-timeout). I could not get one of our Chromebooks to display an authentication dialog when using the proxy. Another Chromebook worked with proxy auth when a user was logged in with a Gmail account but not with a G Suite account.
 
 3. Chrome policies: The network administrators at our children's school disable the proxy settings on student Chromebooks to prevent students from bypassing the school's controls.
 
