@@ -39,14 +39,11 @@ The client normally sends the server hostname in clear text in the SSL handshake
 
 Explicit mode allows you to set up proxy authentication, [which cannot be used in intercept mode](https://wiki.squid-cache.org/SquidFaq/InterceptionProxy#Why_can.27t_I_use_authentication_together_with_interception_proxying.3F).
 
-Run Squid on two ports:
-
-http_port 3128
-http_port 3129
-
-Port 3128 filters web access for unauthenticated users. Port 3129 allows unfiltered web access. The squid.conf directives are:
+Run Squid on two ports. Port 3128 filters web access for unauthenticated users. Port 3129 allows unfiltered web access. The squid.conf directives are:
 
 ```
+http_port 3128
+http_port 3129
 acl filtered localport 3128
 acl unfiltered localport 3129
 acl auth_users proxy_auth REQUIRED
@@ -63,10 +60,7 @@ Create a user with the following shell comands:
 
 Then test:
 
-curl -x 192.168.3.10:3128 https://www.google.com/          # fails
-curl -x 192.168.3.10:3128 https://www.headroyce.org/       # works
-curl -x 192.168.3.10:3129 https://www.google.com/          # prompt for auth
-curl -x 192.168.3.10:3129 --proxy-anyauth -U john:pw <url> # works
+`curl -x proxy:3129 --proxy-anyauth -U john:pw <url> `
 
 You can use a [Chrome extension](https://chrome.google.com/webstore/detail/proxy-auto-auth/ggmdpepbjljkkkdaklfihhngmmgmpggp) to enter your username and password automatically. 
 
@@ -74,9 +68,9 @@ I encountered various problems with proxy auth and ended up not using it:
 
 1. Performance: Authenticated users have to go through the proxy, even though their traffic is not filtered. There may be performance impact.
 
-2. Chrome OS support: Chrome OS does not list proxy auth as a fully supported feature. Operating system services such as system updates, time and date settings may not work. My experience was that the feature did not always work, and it was difficult to debug. I encountered [this issue](https://superuser.com/questions/448184/google-chrome-proxy-authentication-dialogue-timeout). I could not get one of our Chromebooks to connect to the proxy. Another Chromebook worked with proxy auth when a user was logged in with a Gmail account but not with a G Suite account.
+2. Chrome OS support: Chrome OS does not list proxy auth as a fully supported feature. Operating system services such as system updates, time and date settings may not work. My experience was that problems were very difficult to debug. I encountered [this issue](https://superuser.com/questions/448184/google-chrome-proxy-authentication-dialogue-timeout). I could not get one of our Chromebooks to display an authentication dialog when using the proxy. Another Chromebook worked with proxy auth when a user was logged in with a Gmail account but not with a G Suite account.
 
-3. Chrome policies: The administrators of our children's school disable the proxy settings on student Chromebooks to prevent students from bypassing the school's controls.
+3. Chrome policies: The network administrators at our children's school disable the proxy settings on student Chromebooks to prevent students from bypassing the school's controls.
 
 ## Debugging
 
