@@ -74,11 +74,15 @@ I encountered various problems with proxy auth and ended up not using it:
 
 ## Debugging
 
+View your squid.conf settings:
+
+`cat /etc/squid/squid.conf | grep -v ^# | grep -v ^$`
+
 Explicit mode can be tested from the command line using:
 
 `curl -x localhost:3128 <url>`
 
-When testing intercept mode from your developer machine, you can use the Captive Portal to disable traffic routing through the proxy, when you need to access the internet. 
+When testing intercept mode from your developer machine, you can use the Captive Portal to disable traffic routing through the proxy. 
 
 Install tcpdump:
 
