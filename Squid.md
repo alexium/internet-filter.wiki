@@ -82,14 +82,7 @@ Explicit mode can be tested from the command line using:
 
 `curl -x localhost:3128 <url>`
 
-When testing intercept mode from your developer machine, you can use the Captive Portal to disable traffic routing through the proxy. 
-
-Install tcpdump:
-
-```
-sudo apt-get update
-sudo apt-get install tcpdump
-```
+When testing intercept mode from your developer machine, you can use the Captive Portal to disable traffic routing through the proxy. Packet traces on the Squid machine are a good way to troubleshoot routing issues. 
 
 Add the following to [raise the log level](https://wiki.squid-cache.org/SquidFaq/SquidLogs) in /var/log/squid/cache.log:
 
