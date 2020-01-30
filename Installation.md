@@ -37,7 +37,7 @@ The Captive Portal installation was tested on a Raspberry Pi running Raspbian GN
 ## Flask
 
 ```
-sudo pip3 install flask-sqlalchemy flask-login
+sudo pip3 install flask-sqlalchemy flask-login pylint-flask
 git clone https://github.com/alexium/internet-filter.git
 cd internet-filter
 FLASK_APP=portal
@@ -87,7 +87,7 @@ Configure systemd so that Gunicorn runs automatically:
 
 ```
 $ sudo cp conf/gunicorn.socket /etc/systemd/system/gunicorn.socket
-$ sudo cp conf/gunicorn.service /etc/systemd/system/gunicorn.servic
+$ sudo cp conf/gunicorn.service /etc/systemd/system/gunicorn.service
 ```
 
 Start:
